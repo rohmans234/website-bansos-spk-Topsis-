@@ -1,0 +1,19 @@
+cobacoba
+sdfgbvsdfcvxzvxzcvasdfrgzccv
+// rohmans234/submission_backend_fund_1/submission_backend_fund_1-9ad3f46e93dd39cd6d6f4c748c4e8c1e509a26f6/src/validator/albums/index.js
+
+const { AlbumPayloadSchema } = require('./schema');
+// Tambahan: Impor InvariantError
+const InvariantError = require('../../exeptions/InvariantError'); 
+
+const AlbumsValidator = {
+  validateAlbumPayload: (payload) => {
+    const validationResult = AlbumPayloadSchema.validate(payload);
+    if (validationResult.error) {
+      // PERBAIKAN: Melempar InvariantError (subclass dari ClientError)
+      throw new InvariantError(validationResult.error.message);
+    }
+  },
+};
+
+module.exports = AlbumsValidator;
